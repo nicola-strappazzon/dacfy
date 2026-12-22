@@ -45,12 +45,21 @@ nfpms:
     description: "dacfy is a lightweight tool that lets you manage ClickHouse database objects as code."
     license: GPL
     vendor: "Nicola Strappazzon"
+    maintainer: "Nicola Strappazzon <nicola@strappazzon.me>"
     formats:
       - deb
       - rpm
 
 homebrew_casks:
   - name: dacfy
+    binaries:
+      - dacfy
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/dacfy"]
+          end
     repository:
       owner: nicola-strappazzon
       name: homebrew-tap
@@ -60,14 +69,14 @@ homebrew_casks:
     license: GPL
 
 archives:
-  - format: tar.gz
-    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ if eq .Arch \"amd64\" }}amd64{{ else if eq .Arch \"386\" }}i386{{ else }}{{ .Arch }}{{ end }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+  - formats: tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
 
 checksum:
   name_template: "checksums.sha256"
 
 snapshot:
-  version_template: "{{ .Tag }}-next"
+  version_template: "{{ incpatch .Version }}-next"
 
 changelog:
   sort: asc

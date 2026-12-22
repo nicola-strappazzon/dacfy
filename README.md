@@ -1,6 +1,7 @@
 # dacfy | Data as Code for ClickHouse
 
 [![Test](https://github.com/nicola-strappazzon/dacfy/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/nicola-strappazzon/dacfy/actions/workflows/test.yaml)
+[![Latest Release](https://img.shields.io/github/release/nicola-strappazzon/dacfy)](https://github.com/nicola-strappazzon/dacfy/releases)
 
 A simple way to use pipelines for data transformation: define your databases, tables, materialized views, and **populate** or **backfill** them, all in a single step using a YAML file. Then, deploy everything from the terminal and rollback just as easily, without effort or added complexity. Of course, with this tool you can use it to versioning code, integrate it into a CI/CD, and maybe more.
 
@@ -51,7 +52,9 @@ See the [testing documentation](docs/tests.md) to validate transformations,
 uniqueness, field rules, and query row counts and durations against existing
 data.
 
-## Install on macOS
+## Installation
+
+### macOS
 
 Using [Homebrew](https://brew.sh/):
 
@@ -59,7 +62,10 @@ Using [Homebrew](https://brew.sh/):
 brew install nicola-strappazzon/tap/dacfy
 ```
 
-## Install using go
+The Homebrew cask automatically removes the macOS quarantine attribute from the
+installed binary. No manual `xattr` command is needed. This applies only on macOS.
+
+### From source
 
 If you have Go installed, you can install the dacfy binary like this:
 
@@ -69,7 +75,7 @@ go install github.com/nicola-strappazzon/dacfy@latest
 
 The binary will be placed in your `GOBIN` directory, which defaults to `~/go/bin`. Depending on how Go is installed, this directory may or may not be in your `PATH`.
 
-## Install on Linux - DEB
+### Linux (DEB)
 
 This method works on Debian, Ubuntu, and related distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
 
@@ -78,7 +84,7 @@ curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/da
 sudo apt install ./dacfy_amd64.deb
 ```
 
-## Install on Linux - RPM
+### Linux (RPM)
 
 This method works on RHEL, CentOS, Fedora, Amazon Linux, SUSE, Mandriva, Oracle Linux, and similar distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
 
@@ -87,7 +93,7 @@ curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/da
 sudo rpm -Uvh dacfy_amd64.rpm
 ```
 
-## Install on Windows
+### Windows
 
 A Windows build is currently unavailable, but the Linux build works fine under WSL.
 
