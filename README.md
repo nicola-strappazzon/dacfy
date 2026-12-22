@@ -99,3 +99,11 @@ A Windows build is currently unavailable, but the Linux build works fine under W
 
 > [!WARNING]
 > This project is under active development and may be unstable. Use at your own risk.
+
+## Release validation
+
+The [Release Check workflow](.github/workflows/release-check.yml) validates the
+GoReleaser configuration, builds a snapshot, and installs its generated cask in a
+temporary Homebrew prefix on macOS. It checks that quarantine is removed and the
+CLI starts successfully, without publishing a release or changing existing
+Homebrew installations.
