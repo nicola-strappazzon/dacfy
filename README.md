@@ -52,7 +52,9 @@ See the [testing documentation](docs/tests.md) to validate transformations,
 uniqueness, field rules, and query row counts and durations against existing
 data.
 
-## Install on macOS
+## Installation
+
+### macOS
 
 Using [Homebrew](https://brew.sh/):
 
@@ -63,7 +65,7 @@ brew install nicola-strappazzon/tap/dacfy
 The Homebrew cask automatically removes the macOS quarantine attribute from the
 installed binary. No manual `xattr` command is needed. This applies only on macOS.
 
-## Install using go
+### From source
 
 If you have Go installed, you can install the dacfy binary like this:
 
@@ -73,7 +75,7 @@ go install github.com/nicola-strappazzon/dacfy@latest
 
 The binary will be placed in your `GOBIN` directory, which defaults to `~/go/bin`. Depending on how Go is installed, this directory may or may not be in your `PATH`.
 
-## Install on Linux - DEB
+### Linux (DEB)
 
 This method works on Debian, Ubuntu, and related distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
 
@@ -82,7 +84,7 @@ curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/da
 sudo apt install ./dacfy_amd64.deb
 ```
 
-## Install on Linux - RPM
+### Linux (RPM)
 
 This method works on RHEL, CentOS, Fedora, Amazon Linux, SUSE, Mandriva, Oracle Linux, and similar distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
 
@@ -91,7 +93,7 @@ curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/da
 sudo rpm -Uvh dacfy_amd64.rpm
 ```
 
-## Install on Windows
+### Windows
 
 A Windows build is currently unavailable, but the Linux build works fine under WSL.
 
