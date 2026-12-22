@@ -59,6 +59,9 @@ Using [Homebrew](https://brew.sh/):
 brew install nicola-strappazzon/tap/dacfy
 ```
 
+The Homebrew cask automatically removes the macOS quarantine attribute from the
+installed binary. No manual `xattr` command is needed. This applies only on macOS.
+
 ## Install using go
 
 If you have Go installed, you can install the dacfy binary like this:
