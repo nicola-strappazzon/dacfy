@@ -65,6 +65,32 @@ brew install nicola-strappazzon/tap/dacfy
 The Homebrew cask automatically removes the macOS quarantine attribute from the
 installed binary. No manual `xattr` command is needed. This applies only on macOS.
 
+### Linux
+
+Install and activate [mise](https://mise.jdx.dev/getting-started), then run:
+
+```bash
+mise use -g 'github:nicola-strappazzon/dacfy[matching=.tar.gz]@latest'
+```
+
+#### Manual installation (DEB)
+
+This method works on Debian, Ubuntu, and related distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
+
+```bash
+curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/dacfy_amd64.deb
+sudo apt install ./dacfy_amd64.deb
+```
+
+#### Manual installation (RPM)
+
+This method works on RHEL, CentOS, Fedora, Amazon Linux, SUSE, Mandriva, Oracle Linux, and similar distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
+
+```bash
+curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/dacfy_amd64.rpm
+sudo rpm -Uvh dacfy_amd64.rpm
+```
+
 ### From source
 
 If you have Go installed, you can install the dacfy binary like this:
@@ -74,24 +100,6 @@ go install github.com/nicola-strappazzon/dacfy@latest
 ```
 
 The binary will be placed in your `GOBIN` directory, which defaults to `~/go/bin`. Depending on how Go is installed, this directory may or may not be in your `PATH`.
-
-### Linux (DEB)
-
-This method works on Debian, Ubuntu, and related distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
-
-```bash
-curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/dacfy_amd64.deb
-sudo apt install ./dacfy_amd64.deb
-```
-
-### Linux (RPM)
-
-This method works on RHEL, CentOS, Fedora, Amazon Linux, SUSE, Mandriva, Oracle Linux, and similar distributions. The example below is for Intel/AMD systems. For ARM architectures, replace "amd64" with "arm64" in both commands.
-
-```bash
-curl -LO https://github.com/nicola-strappazzon/dacfy/releases/latest/download/dacfy_amd64.rpm
-sudo rpm -Uvh dacfy_amd64.rpm
-```
 
 ### Windows
 
